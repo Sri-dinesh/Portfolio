@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
-import { SITE_CONFIG } from "./site";
+import { SITE_URL } from "./site";
+import { getSiteConfig } from "@/lib/data/site-config";
 
-export function generateMetadata(
+const FALLBACK_TITLE = "Portfolio";
+const FALLBACK_DESCRIPTION = "Personal portfolio";
+
+export async function generateMetadata(
   title?: string,
   description?: string,
   path?: string,
-): Metadata {
-  const pageTitle = title
-    ? `${title} | S Sridinesh Portfolio`
-    : SITE_CONFIG.title;
-  const pageDescription = description || SITE_CONFIG.description;
-  const pageUrl = path ? `${SITE_CONFIG.url}${path}` : SITE_CONFIG.url;
+): Promise<Metadata> {
+  const config = await getSiteConfig();
+
+  const siteTitle = config?.title ?? FALLBACK_TITLE;
+  const siteDescription = config?.description ?? FALLBACK_DESCRIPTION;
+  const ogImage = config?.ogImage ?? "/og-image.png";
+  const twitter = config?.twitterHandle ?? undefined;
+
+  const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+  const pageDescription = description || siteDescription;
+  const pageUrl = path ? `${SITE_URL}${path}` : SITE_URL;
 
   return {
     title: pageTitle,
     description: pageDescription,
-    metadataBase: new URL(SITE_CONFIG.url),
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: pageUrl,
     },
@@ -26,10 +35,10 @@ export function generateMetadata(
       type: "website",
       images: [
         {
-          url: SITE_CONFIG.ogImage,
+          url: ogImage,
           width: 1200,
           height: 630,
-          alt: "S Sridinesh Portfolio",
+          alt: siteTitle,
         },
       ],
     },
@@ -37,26 +46,8 @@ export function generateMetadata(
       card: "summary_large_image",
       title: pageTitle,
       description: pageDescription,
-      images: [SITE_CONFIG.ogImage],
-      creator: SITE_CONFIG.twitter,
-    },
-  };
-}
-
-export function generateJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: SITE_CONFIG.author.name,
-    url: SITE_CONFIG.url,
-    email: SITE_CONFIG.author.email,
-    sameAs: Object.values(SITE_CONFIG.social),
-    jobTitle: "Full-Stack Developer",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE_CONFIG.location.city,
-      addressRegion: SITE_CONFIG.location.region,
-      addressCountry: SITE_CONFIG.location.country,
+      images: [ogImage],
+      creator: twitter,
     },
   };
 }

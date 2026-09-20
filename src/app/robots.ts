@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '@/config/site';
+import { SITE_URL } from '@/config/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,12 +7,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/admin', '/admin/*'],
       },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'Googlebot-Extended', 'CCBot', 'Claude-Web', 'anthropic-ai', 'ClaudeBot', 'OAI-SearchBot'],
         allow: '/',
       }
     ],
-    sitemap: `${SITE_CONFIG.url}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -8,12 +8,16 @@ interface HeroCardProps {
   name: string;
   title: string;
   description: string;
+  profileImage?: string;
+  resumeUrl?: string;
 }
 
-export function HeroCard({ name, title }: HeroCardProps) {
-  const profileImage = "https://avatars.githubusercontent.com/u/101187384?v=4";
-  const resumeHref =
-    "https://drive.google.com/file/d/1fO-eTQ5husAEKMeuARSghLAoG-TQ913Y/view?usp=sharing";
+export function HeroCard({
+  name,
+  title,
+  profileImage,
+  resumeUrl,
+}: HeroCardProps) {
 
   return (
     <div className="w-full py-10 md:py-16 flex justify-center">
@@ -30,6 +34,7 @@ export function HeroCard({ name, title }: HeroCardProps) {
             transition={{ duration: 0.3 }}
           >
             <div className="w-full h-full rounded-full overflow-hidden relative border border-white/5">
+            {profileImage && (
               <Image
                 src={profileImage}
                 alt={name}
@@ -38,6 +43,7 @@ export function HeroCard({ name, title }: HeroCardProps) {
                 sizes="96px"
                 priority
               />
+            )}
             </div>
           </motion.div>
 
@@ -62,14 +68,16 @@ export function HeroCard({ name, title }: HeroCardProps) {
           >
             Building AI and web products that are fast, practical, and
             occasionally sleep-depriving.{" "}
-            <a
-              href={resumeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/60 hover:text-white underline decoration-white/20 hover:decoration-white transition-all underline-offset-4 whitespace-nowrap"
-            >
-              View my resume
-            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/60 hover:text-white underline decoration-white/20 hover:decoration-white transition-all underline-offset-4 whitespace-nowrap"
+              >
+                View my resume
+              </a>
+            )}
             .
           </motion.p>
         </div>

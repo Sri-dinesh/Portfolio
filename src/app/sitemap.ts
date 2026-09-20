@@ -1,30 +1,28 @@
 import { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '@/config/site';
+import { SITE_URL } from '@/config/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_CONFIG.url;
-
   return [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/blog`,
+      url: `${SITE_URL}/blog`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/llms.txt`,
+      url: `${SITE_URL}/llms.txt`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
-      url: `${baseUrl}/llms-full.txt`,
+      url: `${SITE_URL}/llms-full.txt`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.4,
