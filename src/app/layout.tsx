@@ -1,123 +1,107 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ParticlesOcean } from "@/components/particles-ocean";
+// import { SiteBackground } from "@/components/site-background";
 import { SignatureCursor } from "@/components/signature-cursor";
 import GoogleAnalytics from "@/components/google-analytics";
 import ScrollToTopButton from "@/components/scroll-to-top";
+import { SITE_URL } from "@/config/site";
+import { getSiteConfig, getSocialLinks } from "@/lib/data/site-config";
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://sridinesh-portfolio.vercel.app"),
-  title: "S Sridinesh | Full-Stack Developer | React, Node.js, TypeScript",
-  description:
-    "S Sridinesh is a full-stack developer in Hyderabad specializing in React, Node.js, and TypeScript. Explore projects, skills, and experience.",
-  keywords:
-    "S Sridinesh, full-stack developer, React developer, Node.js developer, TypeScript developer, web developer Hyderabad, software engineer portfolio",
-  authors: [{ name: "S Sridinesh" }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://sridinesh-portfolio.vercel.app",
-    siteName: "S Sridinesh Portfolio",
-    title: "S Sridinesh | Full-Stack Developer",
-    description:
-      "S Sridinesh is a full-stack developer in Hyderabad specializing in React, Node.js, and TypeScript.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "S Sridinesh Portfolio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@srixdevv",
-    creator: "@srixdevv",
-  },
-  icons: {
-    icon: "/images/projects/cat.webp",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "https://sridinesh-portfolio.vercel.app",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await getSiteConfig();
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const jsonLd = {
+  const title = config?.title ?? "Portfolio";
+  const description = config?.description ?? "";
+  const ogImage = config?.ogImage ?? "/og-image.png";
+  const twitter = config?.twitterHandle ?? undefined;
+  const author = config?.authorName ?? undefined;
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    authors: author ? [{ name: author }] : undefined,
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: SITE_URL,
+      siteName: title,
+      title,
+      description,
+      images: ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: title }] : undefined,
+    },
+    twitter: twitter
+      ? { card: "summary_large_image", site: twitter, creator: twitter }
+      : undefined,
+    icons: {
+      icon: "/images/projects/cat.webp",
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    alternates: {
+      canonical: SITE_URL,
+    },
+  };
+}
+
+/** Builds JSON-LD structured data from DB-backed config. */
+async function buildJsonLd() {
+  const [config, social] = await Promise.all([getSiteConfig(), getSocialLinks()]);
+
+  // Escape so admin-authored text can never break out of the script tag.
+  const esc = (s: string) =>
+    s.replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+
+  const sameAs = social
+    .filter((l) => l.url.startsWith("https://"))
+    .map((l) => l.url);
+
+  const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "S Sridinesh",
-    url: "https://sridinesh-portfolio.vercel.app/",
-    image: "https://avatars.githubusercontent.com/u/101187384?v=4",
-    sameAs: [
-      "https://github.com/Sri-dinesh",
-      "https://linkedin.com/in/sridinesh07",
-      "https://x.com/srixdevv",
-    ],
-    jobTitle: "Full-Stack Developer",
-    hasOccupation: {
-      "@type": "Occupation",
-      name: "Full-Stack Developer",
-      occupationLocation: {
-        "@type": "City",
-        name: "Hyderabad",
-      },
-    },
-    worksFor: {
-      "@type": "Organization",
-      name: "Happenix",
-    },
-    alumniOf: [
-      {
-        "@type": "EducationalOrganization",
-        name: "Vardhaman College of Engineering",
-      },
-      {
-        "@type": "EducationalOrganization",
-        name: "T.R.R. College of Technology",
-      },
-    ],
-    knowsAbout: [
-      "Full-Stack Development",
-      "React",
-      "Next.js",
-      "Node.js",
-      "TypeScript",
-      "AI Integration",
-      "UI/UX Design",
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      addressCountry: "IN",
-    },
+    name: esc(config?.authorName ?? ""),
+    url: `${SITE_URL}/`,
+    image: config?.avatarUrl ?? undefined,
+    email: config?.authorEmail ?? undefined,
+    sameAs: sameAs.length > 0 ? sameAs : undefined,
+    jobTitle: config?.heroTitle ?? undefined,
+    address:
+      config?.locationCity || config?.locationRegion || config?.locationCountry
+        ? {
+            "@type": "PostalAddress",
+            addressLocality: config?.locationCity ?? undefined,
+            addressRegion: config?.locationRegion ?? undefined,
+            addressCountry: config?.locationCountry ?? undefined,
+          }
+        : undefined,
   };
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "S Sridinesh Portfolio",
-    url: "https://sridinesh-portfolio.vercel.app/",
-    description:
-      "Personal portfolio of S Sridinesh, a Full-Stack Developer and UI/UX Designer.",
-    author: "S Sridinesh",
+    name: esc(config?.title ?? ""),
+    url: `${SITE_URL}/`,
+    description: esc(config?.description ?? ""),
+    author: esc(config?.authorName ?? ""),
   };
+
+  return { personJsonLd, websiteJsonLd };
+}
+
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { personJsonLd, websiteJsonLd } = await buildJsonLd();
 
   return (
     <html lang="en">
@@ -131,7 +115,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd),
+            __html: JSON.stringify(personJsonLd),
           }}
         />
         <script
@@ -146,9 +130,8 @@ export default function RootLayout({
           <div
             className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
             aria-hidden="true">
-            <ParticlesOcean />
-            <div className="absolute inset-0 bg-[radial-gradient(#a1a1a6_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80" />
+            {/* Background animation disabled for now — re-enable by uncommenting:
+            <SiteBackground /> */}
           </div>
           <GoogleAnalytics />
           <SignatureCursor />
