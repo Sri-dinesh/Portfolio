@@ -15,6 +15,7 @@
 
 # production
 /dist
+plans/
 
 # logs
 npm-debug.log*
