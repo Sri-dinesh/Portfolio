@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ParticlesOcean } from "@/components/particles-ocean";
 import { SignatureCursor } from "@/components/signature-cursor";
 import GoogleAnalytics from "@/components/google-analytics";
 import ScrollToTopButton from "@/components/scroll-to-top";
@@ -143,8 +144,9 @@ export default function RootLayout({
       <body className={`${geistMono.variable} font-mono antialiased`}>
         <div className="min-h-screen bg-obsidian text-alabaster selection:bg-charcoal-light selection:text-white pb-24 relative">
           <div
-            className="fixed inset-0 z-0 pointer-events-none"
+            className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
             aria-hidden="true">
+            <ParticlesOcean />
             <div className="absolute inset-0 bg-[radial-gradient(#a1a1a6_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03]" />
             <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80" />
           </div>
