@@ -8,8 +8,36 @@ import { FreelanceProjects } from '@/components/freelance-projects';
 import { GithubCalendarWrapper } from '@/components/github-calendar-wrapper';
 
 import { generateMetadata as generateSeoMetadata } from "@/config/seo";
+import { getProjects, getSkills, getTimeline } from "@/lib/data/content";
+import {
+  getSiteConfig,
+  getSocialLinks,
+} from "@/lib/data/site-config";
+
+export const revalidate = 60;
 
 export const metadata = generateSeoMetadata();
+
+async function HeroAsync() {
+  const config = await getSiteConfig();
+  return (
+    <HeroCard
+      initials="SD"
+      name={config?.authorName ?? ""}
+      title={config?.heroTitle ?? ""}
+      description={config?.heroDescription ?? ""}
+      profileImage={config?.avatarUrl ?? undefined}
+      resumeUrl={config?.resumeUrl ?? undefined}
+    />
+  );
+}
+
+async function GithubAsync() {
+  const social = await getSocialLinks();
+  const github = social.find((l) => l.platform === "github");
+  const username = github?.url.match(/github\.com\/([^/?#]+)/)?.[1];
+  return username ? <GithubCalendarWrapper username={username} /> : null;
+}
 
 function BentoGrid() {
   return (
@@ -22,12 +50,7 @@ function BentoGrid() {
         <h2 id="about-heading" className="sr-only">
           About Me
         </h2>
-        <HeroCard
-          initials="SD"
-          name="S Sridinesh"
-          title="Full-Stack Developer"
-          description="Building scalable web applications with clean code and seamless user experiences."
-        />
+        <HeroAsync />
       </section>
 
       <section
@@ -38,7 +61,7 @@ function BentoGrid() {
         <h2 id="skills-heading" className="sr-only">
           Skills & Technologies
         </h2>
-        <Skills />
+        <SkillsAsync />
       </section>
 
       <section
@@ -49,7 +72,7 @@ function BentoGrid() {
         <h2 id="projects-heading" className="sr-only">
           Projects
         </h2>
-        <ProjectList />
+        <ProjectListAsync />
       </section>
 
       <section
@@ -60,7 +83,7 @@ function BentoGrid() {
         <h2 id="experience-heading" className="sr-only">
           Experience & Education
         </h2>
-        <TimelineSection />
+        <TimelineSectionAsync />
       </section>
 
       <section
@@ -82,7 +105,7 @@ function BentoGrid() {
         <h2 id="github-heading" className="sr-only">
           GitHub Contributions
         </h2>
-        <GithubCalendarWrapper username="Sri-dinesh" />
+        <GithubAsync />
       </section>
 
       <section
@@ -93,9 +116,36 @@ function BentoGrid() {
         <h2 id="contact-heading" className="sr-only">
           Contact
         </h2>
-        <ContactForm />
+        <ContactFormAsync />
       </section>
     </div>
+  );
+}
+
+async function SkillsAsync() {
+  const skills = await getSkills();
+  return <Skills skills={skills} />;
+}
+
+async function ProjectListAsync() {
+  const projects = await getProjects();
+  return <ProjectList projects={projects} />;
+}
+
+async function TimelineSectionAsync() {
+  const timelineData = await getTimeline();
+  return <TimelineSection timelineData={timelineData} />;
+}
+
+async function ContactFormAsync() {
+  const [config, social] = await Promise.all([getSiteConfig(), getSocialLinks()]);
+  return (
+    <ContactForm
+      socialLinks={social}
+      authorEmail={config?.authorEmail}
+      authorName={config?.authorName}
+      phone={config?.phone ?? undefined}
+    />
   );
 }
 

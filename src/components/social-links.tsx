@@ -8,54 +8,29 @@ import {
   Instagram,
   Globe,
   Wifi,
+  Link2,
 } from "lucide-react";
+import { getSocialLinks } from "@/lib/data/site-config";
 
-interface ContactLink {
-  href: string;
-  label: string;
-  icon: React.ElementType;
-  primary?: boolean;
-}
+const ICONS: Record<string, React.ElementType> = {
+  mail: Mail,
+  smartphone: Smartphone,
+  "file-text": FileText,
+  resume: FileText,
+  linkedin: Linkedin,
+  github: Github,
+  instagram: Instagram,
+  globe: Globe,
+  medium: Globe,
+  x: Globe,
+  wifi: Wifi,
+  twitch: Wifi,
+};
 
-export function ContactLinks() {
-  const links: ContactLink[] = [
-    {
-      href: "mailto:santhisridinesh@gmail.com",
-      label: "Send Email",
-      icon: Mail,
-      primary: true,
-    },
-    {
-      href: "https://linkedin.com/in/sridinesh07",
-      label: "LinkedIn",
-      icon: Linkedin,
-    },
-    {
-      href: "https://github.com/Sri-dinesh",
-      label: "GitHub",
-      icon: Github,
-    },
-    {
-      href: "https://drive.google.com/file/d/1fO-eTQ5husAEKMeuARSghLAoG-TQ913Y/view?usp=sharing",
-      label: "Resume",
-      icon: FileText,
-    },
-    {
-      href: "https://medium.com/@sridineshS",
-      label: "Medium",
-      icon: Globe,
-    },
-    {
-      href: "tel:+91 9949887000",
-      label: "Phone",
-      icon: Smartphone,
-    },
-    {
-      href: "https://www.instagram.com/atomic_coding/",
-      label: "Instagram",
-      icon: Instagram,
-    },
-  ];
+const FALLBACK_ICON = Link2;
+
+export async function ContactLinks() {
+  const links = await getSocialLinks();
 
   return (
     <div className="h-full bg-obsidian-light/50 backdrop-blur-md border border-white/5 rounded-2xl p-6 flex flex-col relative overflow-hidden">
@@ -77,18 +52,17 @@ export function ContactLinks() {
 
       {/* Grid Layout */}
       <div className="grid grid-cols-2 gap-3 flex-1">
-        {links.map((link, index) => {
-          const Icon = link.icon;
-          const isPrimary = link.primary;
+        {links.map((link) => {
+          const Icon = ICONS[link.icon ?? link.platform] ?? FALLBACK_ICON;
+          const isPrimary = link.isPrimary;
+          const isHttp = link.url.startsWith("http");
 
           return (
             <a
-              key={index}
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={
-                link.href.startsWith("http") ? "noopener noreferrer" : undefined
-              }
+              key={link.id}
+              href={link.url}
+              target={isHttp ? "_blank" : undefined}
+              rel={isHttp ? "noopener noreferrer" : undefined}
               className={`
                 group relative flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-300
                 ${

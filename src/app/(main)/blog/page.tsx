@@ -1,7 +1,9 @@
 import Navbar from "@/components/navbar";
 import { BlogCard } from "@/components/blog-card";
-import { blogs } from "@/constants/blogs";
+import { getBlogs } from "@/lib/data/content";
 import { generateMetadata as generateSeoMetadata } from "@/config/seo";
+
+export const revalidate = 60;
 
 export const metadata = generateSeoMetadata(
   "Blog",
@@ -9,7 +11,7 @@ export const metadata = generateSeoMetadata(
   "/blog",
 );
 
-export default function BlogPage() {
+export default async function BlogPage() {
   return (
     <>
       <Navbar />
@@ -24,7 +26,7 @@ export default function BlogPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {blogs.map((blog) => (
+          {(await getBlogs()).map((blog) => (
             <BlogCard
               key={blog.slug}
               title={blog.title}

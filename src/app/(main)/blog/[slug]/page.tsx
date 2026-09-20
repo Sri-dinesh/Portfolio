@@ -6,14 +6,18 @@ import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import Navbar from '@/components/navbar';
-import { blogs } from '@/constants/blogs';
+import { getBlogs, getBlogBySlug } from '@/lib/data/content';
+import rehypeSanitize from 'rehype-sanitize';
 import { generateMetadata as generateSeoMetadata } from "@/config/seo";
+
+export const revalidate = 60;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
+  const blogs = await getBlogs();
   return blogs.map((blog) => ({
     slug: blog.slug,
   }));
@@ -21,7 +25,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const blog = blogs.find((b) => b.slug === slug);
+  const blog = await getBlogBySlug(slug);
 
   if (!blog) return generateSeoMetadata("Blog Not Found", "The requested blog post could not be found.");
 
@@ -34,17 +38,22 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const blog = blogs.find((b) => b.slug === slug);
+  const blog = await getBlogBySlug(slug);
 
   if (!blog) {
     notFound();
   }
 
+  // Escape HTML-significant chars so admin-authored text can never break out
+  // of the <script> tag when embedded as JSON-LD (defense in depth).
+  const esc = (s: string) =>
+    s.replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: blog.title,
-    description: blog.description,
+    headline: esc(blog.title),
+    description: esc(blog.description),
     image: blog.imageUrl,
     datePublished: new Date(blog.date).toISOString(),
     author: {
@@ -89,7 +98,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="flex flex-wrap items-center gap-8 text-white/40 text-[13px] font-medium uppercase tracking-widest">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
-              {blog.date}
+              {new Date(blog.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" />
@@ -110,6 +119,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <article className="prose prose-invert prose-pearl max-w-none">
           <ReactMarkdown 
             remarkPlugins={[remarkGfm]}
+            rehypePlugins={[rehypeSanitize]}
             components={{
               h1: ({ node: _node, ...props }) => <h1 className="text-3xl font-bold mt-16 mb-8 text-white tracking-tight" {...props} />,
               h2: ({ node: _node, ...props }) => <h2 className="text-2xl font-bold mt-14 mb-6 text-white tracking-tight" {...props} />,

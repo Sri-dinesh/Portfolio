@@ -3,16 +3,11 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { projects, Project } from "@/constants/projects";
-import {
-  ArrowUpRight,
-  Github,
-  ChevronDown,
-  Briefcase,
-} from "lucide-react";
+import { ArrowUpRight, Github, ChevronDown, Briefcase } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Project } from "@/lib/data/content";
 
-export function ProjectList() {
+export function ProjectList({ projects }: { projects: Project[] }) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
   const toggleExpand = (index: number) => {

@@ -3,29 +3,9 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Code2 } from "lucide-react";
+import type { Skill } from "@/lib/data/content";
 
-const skills = [
-  { name: "Java", icon: "https://cdn.simpleicons.org/openjdk/a1a1a6" },
-  { name: "Python", icon: "https://cdn.simpleicons.org/python/a1a1a6" },
-  { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript/a1a1a6" },
-  { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript/a1a1a6" },
-  { name: "React", icon: "https://cdn.simpleicons.org/react/a1a1a6" },
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/a1a1a6" },
-  { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/a1a1a6" },
-  { name: "Express", icon: "https://cdn.simpleicons.org/express/a1a1a6" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql/a1a1a6" },
-  { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb/a1a1a6" },
-  { name: "MySQL", icon: "https://cdn.simpleicons.org/mysql/a1a1a6" },
-  { name: "Docker", icon: "https://cdn.simpleicons.org/docker/a1a1a6" },
-  { name: "Git", icon: "https://cdn.simpleicons.org/git/a1a1a6" },
-  {
-    name: "Tailwind CSS",
-    icon: "https://cdn.simpleicons.org/tailwindcss/a1a1a6",
-  },
-  { name: "Figma", icon: "https://cdn.simpleicons.org/figma/a1a1a6" },
-];
-
-export function Skills() {
+export function Skills({ skills }: { skills: Skill[] }) {
   return (
     <div className="w-full">
       <div className="flex items-center gap-3 mb-8 group">

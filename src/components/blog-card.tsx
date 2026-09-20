@@ -9,7 +9,7 @@ interface BlogCardProps {
   description: string;
   date: string;
   slug: string;
-  mediumLink: string;
+  mediumLink?: string;
 }
 
 export function BlogCard({ title, description, date, slug, mediumLink }: BlogCardProps) {
@@ -48,15 +48,17 @@ export function BlogCard({ title, description, date, slug, mediumLink }: BlogCar
           <BookOpen className="w-4 h-4 transition-transform duration-300 group-hover/btn:scale-110" />
           Read More
         </Link>
-        <a
-          href={mediumLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 text-white/70 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300 group/medium"
-          title="Read on Medium"
-        >
-          <ExternalLink className="w-4 h-4 transition-transform duration-300 group-hover/medium:scale-110" />
-        </a>
+        {mediumLink && (
+          <a
+            href={mediumLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 text-white/70 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300 group/medium"
+            title="Read on Medium"
+          >
+            <ExternalLink className="w-4 h-4 transition-transform duration-300 group-hover/medium:scale-110" />
+          </a>
+        )}
       </div>
     </motion.div>
   );

@@ -4,10 +4,21 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import type { SocialLinkData } from "@/lib/data/site-config";
 
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY!;
 
-export function ContactForm() {
+export function ContactForm({
+  socialLinks = [],
+  authorEmail,
+  authorName,
+  phone,
+}: {
+  socialLinks?: SocialLinkData[];
+  authorEmail?: string;
+  authorName?: string;
+  phone?: string;
+}) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -60,14 +71,7 @@ export function ContactForm() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const socialLinks = [
-    { label: "LINKEDIN", href: "https://linkedin.com/in/sridinesh07" },
-    { label: "GITHUB", href: "https://github.com/Sri-dinesh" },
-    { label: "MEDIUM", href: "https://medium.com/@sridineshS" },
-    { label: "X", href: "https://x.com/srixdevv" },
-    { label: "TWITCH", href: "https://twitch.tv/sridinesh" },
-    { label: "INSTAGRAM", href: "https://www.instagram.com/atomic_coding/" },
-  ];
+  const links = socialLinks.map((l) => ({ label: l.label.toUpperCase(), href: l.url }));
 
   return (
     <div className="w-full py-12 sm:py-20">
@@ -177,7 +181,7 @@ export function ContactForm() {
 
       <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
         <div className="flex flex-wrap gap-x-8 gap-y-4">
-          {socialLinks.map((link) => (
+          {links.map((link) => (
             <a
               key={link.label}
               href={link.href}
@@ -193,18 +197,27 @@ export function ContactForm() {
         <div className="hidden sm:block w-px h-4 bg-white/10" />
 
         <div className="flex flex-wrap gap-x-8 gap-y-4">
-          <a
-            href="mailto:santhisridinesh@gmail.com"
-            className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors"
-          >
-            SANTHISRIDINESH@GMAIL.COM
-          </a>
-          <a
-            href="tel:+919949887000"
-            className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors"
-          >
-            +91 9949887000
-          </a>
+          {authorEmail && (
+            <a
+              href={`mailto:${authorEmail}`}
+              className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors uppercase"
+            >
+              {authorEmail}
+            </a>
+          )}
+          {authorName && !authorEmail && (
+            <span className="text-xs sm:text-sm font-semibold text-white/40 tracking-[0.15em]">
+              {authorName.toUpperCase()}
+            </span>
+          )}
+          {phone && (
+            <a
+              href={`tel:${phone.replace(/\s+/g, "")}`}
+              className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors"
+            >
+              {phone}
+            </a>
+          )}
         </div>
       </div>
     </div>

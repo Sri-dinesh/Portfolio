@@ -1,10 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { timelineData, TimelineItem } from "@/constants/experience";
 import { Briefcase, GraduationCap, Calendar } from "lucide-react";
+import type { TimelineItem } from "@/lib/data/content";
 
-export function TimelineSection() {
+export function TimelineSection({
+  timelineData,
+}: {
+  timelineData: TimelineItem[];
+}) {
   const sortedData = [...timelineData].sort((a, b) => {
     const getYear = (period: string) => {
       const match = period.match(/\d{4}/g);
