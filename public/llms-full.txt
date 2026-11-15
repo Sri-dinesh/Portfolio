@@ -33,11 +33,11 @@ S Sridinesh is a results-driven Full-Stack Developer based in Hyderabad, India. 
 - **Tech:** NextJS, React, PostgreSQL, Tailwind CSS, Stripe (for payments).
 - **URL:** https://sparkcv.vercel.app/
 
-### 2. CogniSketch (AI Drawing Analyzer)
-- **Problem:** Translating hand-drawn sketches into digital data/equations is tedious.
-- **Solution:** An AI calculator that uses Computer Vision (via Gemini API) to analyze sketches in real-time.
-- **Tech:** React, Python, Gemini API, Tailwind CSS.
-- **URL:** https://ai-smartsketch.onrender.com/
+### 2. TraceIQ (Code Impact & PR Intelligence)
+- **Problem:** Merging pull requests without knowing full downstream code blast radius causes silent regressions.
+- **Solution:** Autonomous code impact analysis, AST code graph indexing, and automated PR review intelligence.
+- **Tech:** TypeScript, Next.js, AST, Python, Tree-sitter.
+- **URL:** https://traceiqoffi.vercel.app/
 
 ### 3. RecruitAI (Candidate Intelligence Platform)
 - **Problem:** Biased and inefficient resume screening and lack of deterministic candidate scoring.
@@ -45,15 +45,23 @@ S Sridinesh is a results-driven Full-Stack Developer based in Hyderabad, India. 
 - **Tech:** Next.js, FastAPI, Python, LangGraph, Supabase.
 - **URL:** https://recruitaiofficial.vercel.app/
 
-### 4. FlowSync (AI Traffic Network Simulation)
+### 4. Orqestra (Timetable & Constraint Solver)
+- **Problem:** Academic scheduling with overlapping teacher, room, and department constraints is complex and error-prone.
+- **Solution:** High-performance browser-based academic timetable generator and conflict-free constraint solver.
+- **Tech:** Next.js, TypeScript, Tailwind CSS, Web Workers.
+- **URL:** https://orqestraofficial.vercel.app/
+
+### 5. FlowSync (AI Traffic Network Simulation)
 - **Problem:** Urban traffic congestion and inefficient static traffic light timing.
 - **Solution:** Real-time 3D simulation dynamically optimizing traffic signals using Dueling Double DQN (D3QN) and Prioritized Experience Replay.
 - **Tech:** Next.js, React Three Fiber, PyTorch, FastAPI, Supabase.
 - **URL:** https://flowsyncc.vercel.app/
 
-### 5. MockingBird (Sarcasm Translator)
-- **Tech:** React Native, Bun, Gemini API.
-- **Innovation:** Creative use of LLMs for persona-based text transformation.
+### 6. NEO Earth Tracker (Near Earth Objects)
+- **Problem:** Tracking near-Earth asteroids and understanding trajectory risks requires accessible visualization.
+- **Solution:** Web application monitoring near-Earth objects using official NASA data, interactive visualizations, and alerts.
+- **Tech:** React, NASA API, Tailwind CSS.
+- **URL:** https://neo-earth-tracker.vercel.app/
 
 ## Career Path
 - **Internship at Happenix (2026):** Developing full-stack applications with a focus on Nest.js and scalable systems.

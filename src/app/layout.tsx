@@ -5,7 +5,7 @@ import "./globals.css";
 import { SignatureCursor } from "@/components/signature-cursor";
 import GoogleAnalytics from "@/components/google-analytics";
 import ScrollToTopButton from "@/components/scroll-to-top";
-import { SITE_URL } from "@/config/site";
+import { SITE_URL, GA_MEASUREMENT_ID } from "@/config/site";
 import { getSiteConfig, getSocialLinks } from "@/lib/data/site-config";
 
 const geistMono = Geist_Mono({
@@ -111,6 +111,21 @@ export default async function RootLayout({
           type="text/plain"
           href="/llms.txt"
           title="LLM-friendly version"
+        />
+        {/* Google Analytics (gtag.js) & Google Search Console Ownership Verification */}
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}');
+            `,
+          }}
         />
         <script
           type="application/ld+json"
