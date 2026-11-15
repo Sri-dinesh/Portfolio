@@ -131,7 +131,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               code({ node: _node, inline, className, children, ...props }: any) {
                 const match = /language-(\w+)/.exec(className || '');
                 return !inline && match ? (
-                  <div className="my-10 rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d0e]">
+                  <div className="my-10 rounded-lg overflow-hidden border border-white/10 bg-[#0d0d0e]">
                     <div className="flex items-center justify-between px-4 py-2 bg-white/5 border-b border-white/5">
                       <span className="text-[11px] font-medium text-white/30 uppercase tracking-widest">{match[1]}</span>
                     </div>
@@ -152,7 +152,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     </SyntaxHighlighter>
                   </div>
                 ) : (
-                  <code className="bg-white/10 px-1.5 py-0.5 rounded text-sm font-mono text-white/90" {...props}>
+                  <code className="bg-white/10 px-1.5 py-0.5 rounded-sm text-sm font-mono text-white/90" {...props}>
                     {children}
                   </code>
                 );
@@ -176,7 +176,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={blog.mediumLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/[0.03] text-white/70 border border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20 transition-all duration-500 font-medium"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-md bg-white/[0.03] text-white/70 border border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20 transition-all duration-500 font-medium"
             >
               <ExternalLink className="w-4 h-4" />
               Read on Medium

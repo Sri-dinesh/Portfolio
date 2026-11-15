@@ -33,7 +33,7 @@ export async function ContactLinks() {
   const links = await getSocialLinks();
 
   return (
-    <div className="h-full bg-obsidian-light/50 backdrop-blur-md border border-white/5 rounded-2xl p-6 flex flex-col relative overflow-hidden">
+    <div className="h-full bg-obsidian-light/50 backdrop-blur-md border border-white/5 rounded-lg p-6 flex flex-col relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-50" />
 
@@ -64,7 +64,7 @@ export async function ContactLinks() {
               target={isHttp ? "_blank" : undefined}
               rel={isHttp ? "noopener noreferrer" : undefined}
               className={`
-                group relative flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-300
+                group relative flex flex-col items-center justify-center p-4 rounded-md border transition-all duration-300
                 ${
                   isPrimary
                     ? "col-span-2 bg-alabaster text-obsidian border-alabaster hover:bg-white hover:scale-[1.02] shadow-[0_0_20px_-5px_rgba(255,255,255,0.2)]"
@@ -84,7 +84,7 @@ export async function ContactLinks() {
               ) : (
                 // Grid Item Layout
                 <>
-                  <div className="mb-3 p-2 rounded-full bg-white/5 group-hover:bg-white/10 transition-colors">
+                  <div className="mb-3 p-2 rounded-md bg-white/5 group-hover:bg-white/10 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1">

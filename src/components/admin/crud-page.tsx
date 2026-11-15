@@ -6,7 +6,7 @@ import { Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 const inputCls =
-  "w-full rounded-lg bg-white/[0.03] border border-white/10 px-3 py-2.5 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors";
+  "w-full rounded-md bg-white/[0.03] border border-white/10 px-3 py-2.5 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors";
 const labelCls = "block text-[11px] uppercase tracking-widest text-pearl/50 mb-1.5";
 
 export interface CrudPageProps<T extends { id?: string }> {
@@ -87,7 +87,7 @@ export function CrudPage<T extends { id?: string }>({
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
         <button
           onClick={openNew}
-          className="flex items-center gap-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-semibold px-4 py-2 transition-colors"
+          className="flex items-center gap-2 rounded-md bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-semibold px-4 py-2 transition-colors"
         >
           <Plus className="w-4 h-4" /> New
         </button>
@@ -95,14 +95,14 @@ export function CrudPage<T extends { id?: string }>({
       <p className="text-sm text-pearl/50 mb-8">{description}</p>
 
       {showForm && (
-        <div className="rounded-xl bg-white/[0.02] border border-white/10 p-6 mb-8 space-y-4">
+        <div className="rounded-lg bg-white/[0.02] border border-white/10 p-6 mb-8 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">
               {editingId ? "Edit" : "New Entry"}
             </h2>
             <button
               onClick={() => setShowForm(false)}
-              className="p-1 rounded text-pearl/40 hover:text-alabaster"
+              className="p-1 rounded-sm text-pearl/40 hover:text-alabaster"
               aria-label="Close form"
             >
               <X className="w-4 h-4" />
@@ -113,14 +113,14 @@ export function CrudPage<T extends { id?: string }>({
             <button
               onClick={handleSave}
               disabled={pending}
-              className="flex items-center gap-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-sm font-semibold px-5 py-2 transition-colors"
+              className="flex items-center gap-2 rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-sm font-semibold px-5 py-2 transition-colors"
             >
               {pending && <Loader2 className="w-4 h-4 animate-spin" />}
               {editingId ? "Save Changes" : "Create"}
             </button>
             <button
               onClick={() => setShowForm(false)}
-              className="rounded-lg border border-white/10 text-sm text-pearl/60 hover:text-alabaster px-5 py-2 transition-colors"
+              className="rounded-md border border-white/10 text-sm text-pearl/60 hover:text-alabaster px-5 py-2 transition-colors"
             >
               Cancel
             </button>
@@ -137,7 +137,7 @@ export function CrudPage<T extends { id?: string }>({
         {items.map((item, i) => (
           <div
             key={item.id ?? i}
-            className="flex items-center gap-3 rounded-xl bg-white/[0.02] border border-white/10 px-4 py-3"
+            className="flex items-center gap-3 rounded-lg bg-white/[0.02] border border-white/10 px-4 py-3"
           >
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">{itemLabel(item)}</p>
@@ -151,7 +151,7 @@ export function CrudPage<T extends { id?: string }>({
                 <button
                   onClick={() => handleDelete(item.id!)}
                   disabled={pending}
-                  className="text-xs font-semibold text-red-400 hover:text-red-300 px-2 py-1 rounded bg-red-500/10 border border-red-500/20"
+                  className="text-xs font-semibold text-red-400 hover:text-red-300 px-2 py-1 rounded-sm bg-red-500/10 border border-red-500/20"
                 >
                   Yes
                 </button>
@@ -166,14 +166,14 @@ export function CrudPage<T extends { id?: string }>({
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => openEdit(item)}
-                  className="p-2 rounded-lg text-pearl/40 hover:text-emerald-400 hover:bg-white/[0.04] transition-colors"
+                  className="p-2 rounded-md text-pearl/40 hover:text-emerald-400 hover:bg-white/[0.04] transition-colors"
                   aria-label="Edit"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setConfirmId(item.id!)}
-                  className="p-2 rounded-lg text-pearl/40 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                  className="p-2 rounded-md text-pearl/40 hover:text-red-400 hover:bg-red-500/10 transition-colors"
                   aria-label="Delete"
                 >
                   <Trash2 className="w-4 h-4" />

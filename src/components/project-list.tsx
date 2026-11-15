@@ -17,7 +17,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
   return (
     <div className="w-full">
       <div className="flex items-center gap-3 mb-10 group">
-        <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
+        <div className="p-2.5 rounded-md bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
           <Briefcase className="w-5 h-5 text-emerald-400" />
         </div>
         <h2 className="text-xl font-semibold text-alabaster tracking-tight">
@@ -84,7 +84,7 @@ function ProjectRow({
             {tags.slice(0, 3).map((tag, i) => (
               <span
                 key={i}
-                className="px-2 py-1 rounded text-[10px] font-medium bg-white/5 text-pearl/60 border border-white/5 whitespace-nowrap"
+                className="px-2 py-1 rounded-sm text-[10px] font-medium bg-white/5 text-pearl/60 border border-white/5 whitespace-nowrap"
               >
                 {tag}
               </span>
@@ -97,7 +97,7 @@ function ProjectRow({
 
         <div
           className={cn(
-            "p-2 rounded-full border border-white/5 text-pearl/50 transition-all duration-300",
+            "p-2 rounded-md border border-white/5 text-pearl/50 transition-all duration-300",
             isExpanded
               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 rotate-180"
               : "group-hover:bg-white/5 group-hover:text-alabaster",
@@ -134,7 +134,7 @@ function ProjectRow({
                     {tags.map((tag, i) => (
                       <span
                         key={i}
-                        className="px-2 py-1 rounded text-[10px] font-medium bg-white/5 text-pearl/60 border border-white/5 whitespace-nowrap"
+                        className="px-2 py-1 rounded-sm text-[10px] font-medium bg-white/5 text-pearl/60 border border-white/5 whitespace-nowrap"
                       >
                         {tag}
                       </span>
@@ -148,7 +148,7 @@ function ProjectRow({
                       href={project.demoLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium hover:bg-emerald-500/20 transition-colors group/btn"
+                      className="flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium hover:bg-emerald-500/20 transition-colors group/btn"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -159,7 +159,7 @@ function ProjectRow({
                       href={project.codeLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-alabaster text-sm font-medium hover:bg-white/10 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 rounded-md bg-white/5 border border-white/10 text-alabaster text-sm font-medium hover:bg-white/10 transition-colors"
                     >
                       <Github className="w-4 h-4" />
                       <span>Source Code</span>
@@ -168,7 +168,7 @@ function ProjectRow({
                 </div>
               </div>
               {project.imageUrl && (
-                <div className="relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-charcoal/20 group/image">
+                <div className="relative aspect-video rounded-lg overflow-hidden border border-white/10 bg-charcoal/20 group/image">
                   <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover/image:opacity-100 transition-opacity z-10" />
                   <Image
                     src={project.imageUrl}

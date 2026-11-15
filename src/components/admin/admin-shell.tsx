@@ -43,7 +43,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition-colors ${
                   active
                     ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                     : "text-pearl/60 hover:text-alabaster hover:bg-white/[0.04] border border-transparent"
@@ -58,7 +58,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <form action={logout}>
           <button
             type="submit"
-            className="flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-[13px] text-pearl/60 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+            className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13px] text-pearl/60 hover:text-red-400 hover:bg-red-500/10 transition-colors"
           >
             <LogOut className="w-4 h-4" />
             Sign Out
@@ -73,7 +73,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Link
               key={href}
               href={href}
-              className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-pearl/70 whitespace-nowrap"
+              className="px-3 py-1.5 rounded-md bg-white/[0.04] border border-white/10 text-xs text-pearl/70 whitespace-nowrap"
             >
               {label}
             </Link>

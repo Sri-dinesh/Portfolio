@@ -12,7 +12,7 @@ export function GithubContributions({ username }: GithubContributionsProps) {
     <div className="w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 group">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
+          <div className="p-2.5 rounded-md bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
             <Github className="w-5 h-5 text-emerald-400" />
           </div>
           <h2 className="text-xl font-semibold text-alabaster tracking-tight">
@@ -29,7 +29,7 @@ export function GithubContributions({ username }: GithubContributionsProps) {
         </a>
       </div>
 
-      <div className="w-full p-6 sm:p-8 bg-white/[0.02] border border-white/5 rounded-2xl overflow-x-auto">
+      <div className="w-full p-6 sm:p-8 bg-white/[0.02] border border-white/5 rounded-lg overflow-x-auto">
         <div className="min-w-max md:w-full flex justify-center text-alabaster text-sm">
           <GitHubCalendar
             username={username}

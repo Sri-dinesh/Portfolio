@@ -87,7 +87,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none w-full max-w-fit px-4">
-      <nav className="flex items-center gap-1 p-1 bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl pointer-events-auto shadow-none">
+      <nav className="flex items-center gap-1 p-1 bg-black/40 backdrop-blur-md border border-white/10 rounded-lg pointer-events-auto shadow-none">
         {NAV_ITEMS.map((item) => {
           const isActive = activeId === item.id;
           const Icon = item.icon;
@@ -125,7 +125,7 @@ export default function Navbar() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-0 bg-white/10 rounded-xl -z-10"
+                    className="absolute inset-0 bg-white/10 rounded-md -z-10"
                     transition={{
                       type: "spring",
                       stiffness: 400,

@@ -55,7 +55,7 @@ function TimelineColumn({
   return (
     <div className="w-full">
       <div className="flex items-center gap-2.5 mb-6 group">
-        <div className="p-2 rounded-xl bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
+        <div className="p-2 rounded-md bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
           {icon}
         </div>
         <h2 className="text-xl font-bold text-white tracking-tight">
@@ -106,13 +106,13 @@ function TimelineCard({
         <div className="w-2 h-2 rounded-full bg-obsidian border-2 border-white/20 group-hover:border-emerald-500 transition-all duration-300 z-20" />
       </div>
 
-      <div className="relative p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">
+      <div className="relative p-4 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">
         <div className="flex flex-col gap-2 mb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 className="text-[15px] font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors duration-300">
               {item.title}
             </h3>
-            <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/[0.03] border border-white/5 w-fit">
+            <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-white/[0.03] border border-white/5 w-fit">
               <Calendar className="w-3 h-3 text-pearl/60" />
               <span className="text-[10px] font-mono text-pearl tracking-tight">
                 {item.period}
@@ -131,7 +131,7 @@ function TimelineCard({
             {item.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-medium bg-white/[0.03] text-pearl/50 border border-white/5"
+                className="inline-flex items-center px-2 py-0.5 rounded-sm text-[9px] font-medium bg-white/[0.03] text-pearl/50 border border-white/5"
               >
                 {tag}
               </span>

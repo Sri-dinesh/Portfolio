@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-obsidian flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="flex items-center justify-center mb-8">
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
+          <div className="p-3 rounded-md bg-white/5 border border-white/10">
             <Lock className="w-6 h-6 text-emerald-400" />
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl bg-white/[0.02] border border-white/10 p-6"
+          className="space-y-4 rounded-lg bg-white/[0.02] border border-white/10 p-6"
         >
           {/* Honeypot — bots fill this, humans never see it */}
           <input
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors"
+              className="w-full rounded-md bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors"
               placeholder="admin@example.com"
             />
           </div>
@@ -93,13 +93,13 @@ export default function AdminLoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors"
+              className="w-full rounded-md bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors"
               placeholder="••••••••••••"
             />
           </div>
 
           {error && (
-            <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+            <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-md px-3 py-2">
               {error}
             </p>
           )}
@@ -107,7 +107,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full flex items-center justify-center gap-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-sm font-semibold py-3 transition-colors"
+            className="w-full flex items-center justify-center gap-2 rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-sm font-semibold py-3 transition-colors"
           >
             {pending && <Loader2 className="w-4 h-4 animate-spin" />}
             {pending ? "Verifying…" : "Sign In"}

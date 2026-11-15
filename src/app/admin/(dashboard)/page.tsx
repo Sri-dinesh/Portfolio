@@ -24,7 +24,7 @@ export default function AdminOverviewPage() {
           <Link
             key={href}
             href={href}
-            className="group rounded-xl bg-white/[0.02] border border-white/10 p-5 hover:border-emerald-500/30 hover:bg-emerald-500/[0.04] transition-colors"
+            className="group rounded-lg bg-white/[0.02] border border-white/10 p-5 hover:border-emerald-500/30 hover:bg-emerald-500/[0.04] transition-colors"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">{label}</h2>

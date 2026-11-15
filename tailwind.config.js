@@ -49,6 +49,17 @@ export default {
         ],
         mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
       },
+      borderRadius: {
+        none: "0px",
+        sm: "1px",
+        DEFAULT: "2px",
+        md: "3px",
+        lg: "4px",
+        xl: "5px",
+        "2xl": "6px",
+        "3xl": "6px",
+        full: "9999px",
+      },
       spacing: {
         18: "4.5rem",
         88: "22rem",

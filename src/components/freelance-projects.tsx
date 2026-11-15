@@ -32,7 +32,7 @@ export function FreelanceProjects() {
   return (
     <div className="w-full">
       <div className="flex items-center gap-3 mb-10 group">
-        <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
+        <div className="p-2.5 rounded-md bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
           <Globe className="w-5 h-5 text-emerald-400" />
         </div>
         <h2 className="text-xl font-semibold text-alabaster tracking-tight">
@@ -48,7 +48,7 @@ export function FreelanceProjects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="group relative flex flex-col bg-white/[0.02] border border-white/5 hover:border-emerald-500/20 hover:bg-white/[0.04] rounded-2xl overflow-hidden transition-all duration-500"
+            className="group relative flex flex-col bg-white/[0.02] border border-white/5 hover:border-emerald-500/20 hover:bg-white/[0.04] rounded-lg overflow-hidden transition-all duration-500"
           >
             <a
               href={project.link}
@@ -71,7 +71,7 @@ export function FreelanceProjects() {
               <span className="text-base font-medium text-alabaster group-hover:text-emerald-400 transition-colors duration-300 tracking-tight line-clamp-1">
                 {project.name}
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 group-hover:bg-emerald-500/10 group-hover:border-emerald-500/20 group-hover:text-emerald-400 transition-all duration-300">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-white/5 border border-white/10 group-hover:bg-emerald-500/10 group-hover:border-emerald-500/20 group-hover:text-emerald-400 transition-all duration-300">
                 <ArrowUpRight className="h-4 w-4 transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </div>

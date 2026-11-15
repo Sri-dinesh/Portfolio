@@ -8,7 +8,7 @@ import { saveSiteConfig } from "@/app/admin/actions/content";
 import type { SiteConfigInput } from "@/lib/validation";
 
 const inputCls =
-  "w-full rounded-lg bg-white/[0.03] border border-white/10 px-3 py-2.5 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors";
+  "w-full rounded-md bg-white/[0.03] border border-white/10 px-3 py-2.5 text-sm text-alabaster placeholder:text-pearl/30 focus:outline-none focus:border-emerald-500/40 transition-colors";
 const labelCls = "block text-[11px] uppercase tracking-widest text-pearl/50 mb-1.5";
 
 export function SiteConfigManager({
@@ -42,7 +42,7 @@ export function SiteConfigManager({
         SEO metadata, author info, and contact details used across the site.
       </p>
 
-      <div className="rounded-xl bg-white/[0.02] border border-white/10 p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="rounded-lg bg-white/[0.02] border border-white/10 p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
           <label className={labelCls}>Title (SEO) *</label>
           <input className={inputCls} value={draft.title ?? ""} onChange={(e) => set({ title: e.target.value })} />
@@ -104,7 +104,7 @@ export function SiteConfigManager({
           <button
             onClick={handleSave}
             disabled={pending}
-            className="flex items-center gap-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-sm font-semibold px-5 py-2.5 transition-colors"
+            className="flex items-center gap-2 rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-sm font-semibold px-5 py-2.5 transition-colors"
           >
             {pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save Config

@@ -71,7 +71,17 @@ export function ContactForm({
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const links = socialLinks.map((l) => ({ label: l.label.toUpperCase(), href: l.url }));
+  const filteredLinks = socialLinks
+    .filter((l) => {
+      const p = (l.platform || "").toLowerCase();
+      const label = (l.label || "").toLowerCase();
+      const url = (l.url || "").toLowerCase();
+      if (p === "email" || p === "phone") return false;
+      if (url.startsWith("mailto:") || url.startsWith("tel:")) return false;
+      if (label === "email" || label === "send email" || label === "phone") return false;
+      return true;
+    })
+    .map((l) => ({ label: l.label.toUpperCase(), href: l.url }));
 
   return (
     <div className="w-full py-12 sm:py-20">
@@ -179,46 +189,46 @@ export function ContactForm({
         </form>
       )}
 
-      <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
-        <div className="flex flex-wrap gap-x-8 gap-y-4">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-semibold text-white/40 hover:text-emerald-400 tracking-[0.15em] transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+      <div className="mt-8 flex items-center gap-x-5 sm:gap-x-6 overflow-x-auto no-scrollbar whitespace-nowrap py-1">
+        {filteredLinks.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs sm:text-sm font-semibold text-white/40 hover:text-emerald-400 tracking-[0.15em] transition-colors whitespace-nowrap shrink-0"
+          >
+            {link.label}
+          </a>
+        ))}
 
-        <div className="hidden sm:block w-px h-4 bg-white/10" />
+        {(authorEmail || phone || authorName) && filteredLinks.length > 0 && (
+          <div className="w-px h-4 bg-white/10 shrink-0" />
+        )}
 
-        <div className="flex flex-wrap gap-x-8 gap-y-4">
-          {authorEmail && (
-            <a
-              href={`mailto:${authorEmail}`}
-              className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors uppercase"
-            >
-              {authorEmail}
-            </a>
-          )}
-          {authorName && !authorEmail && (
-            <span className="text-xs sm:text-sm font-semibold text-white/40 tracking-[0.15em]">
-              {authorName.toUpperCase()}
-            </span>
-          )}
-          {phone && (
-            <a
-              href={`tel:${phone.replace(/\s+/g, "")}`}
-              className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors"
-            >
-              {phone}
-            </a>
-          )}
-        </div>
+        {authorEmail && (
+          <a
+            href={`mailto:${authorEmail}`}
+            className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors uppercase whitespace-nowrap shrink-0"
+          >
+            {authorEmail}
+          </a>
+        )}
+
+        {authorName && !authorEmail && (
+          <span className="text-xs sm:text-sm font-semibold text-white/40 tracking-[0.15em] whitespace-nowrap shrink-0">
+            {authorName.toUpperCase()}
+          </span>
+        )}
+
+        {phone && (
+          <a
+            href={`tel:${phone.replace(/\s+/g, "")}`}
+            className="text-xs sm:text-sm font-semibold text-white/40 hover:text-white tracking-[0.15em] transition-colors whitespace-nowrap shrink-0"
+          >
+            {phone}
+          </a>
+        )}
       </div>
     </div>
   );

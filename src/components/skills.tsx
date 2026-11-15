@@ -9,7 +9,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
   return (
     <div className="w-full">
       <div className="flex items-center gap-3 mb-8 group">
-        <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
+        <div className="p-2.5 rounded-md bg-white/5 border border-white/10 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-colors duration-300">
           <Code2 className="w-5 h-5 text-emerald-400" aria-hidden="true" />
         </div>
         <h2 className="text-xl font-semibold text-alabaster tracking-tight">
@@ -17,7 +17,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
         </h2>
       </div>
 
-      <div className="relative w-full rounded-xl p-5 sm:p-8 bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+      <div className="relative w-full rounded-lg p-5 sm:p-8 bg-white/[0.02] border border-white/[0.05] overflow-hidden">
         <div
           className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none"
           aria-hidden="true"
@@ -50,7 +50,7 @@ function SkillBadge({
         duration: 0.4,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-emerald-500/20 hover:shadow-[0_2px_10px_-4px_rgba(52,211,153,0.15)] transition-all duration-300"
+      className="group flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-emerald-500/20 hover:shadow-[0_2px_10px_-4px_rgba(52,211,153,0.15)] transition-all duration-300"
     >
       <Image
         src={skill.icon}

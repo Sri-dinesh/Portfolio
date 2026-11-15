@@ -29,7 +29,7 @@ export default async function AuditPage() {
         {entries.map((e) => (
           <div
             key={e.id}
-            className="rounded-xl bg-white/[0.02] border border-white/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4"
+            className="rounded-lg bg-white/[0.02] border border-white/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4"
           >
             <span className="text-xs font-mono text-pearl/40 w-40 shrink-0">
               {e.createdAt.toISOString().replace("T", " ").slice(0, 19)}
