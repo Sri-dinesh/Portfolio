@@ -106,6 +106,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Bing Webmaster Tools site verification — keep this tag in place. */}
+        <meta name="msvalidate.01" content="3A3A9315A36DA2B2B9A5EF8F1C2F9D9C" />
         <link
           rel="alternate"
           type="text/plain"
